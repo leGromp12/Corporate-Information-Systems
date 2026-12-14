@@ -1,0 +1,19 @@
+@model Teacher
+<div asp-validation-summary="ModelOnly" class="invalid"></div>
+<div class="grid">
+    <div>
+        <label asp-for="LastName"></label>
+        <input asp-for="LastName" required maxlength="50" />
+        <span asp-validation-for="LastName" class="invalid"></span>
+    </div>
+    <div>
+        <label asp-for="FirstName"></label>
+        <input asp-for="FirstName" required maxlength="50" />
+        <span asp-validation-for="FirstName" class="invalid"></span>
+    </div>
+    <div>
+        <label asp-for="MiddleName"></label>
+        <input asp-for="MiddleName" maxlength="50" />
+        <span asp-validation-for="MiddleName" class="invalid"></span>
+    </div>
+</div>

@@ -1,0 +1,13 @@
+@model ExamResult
+@{ ViewData["Title"] = "Додати результат іспиту"; }
+<section class="sheet">
+    <a class="back" asp-action="Index">← Іспити</a>
+    <h1>Додати результат іспиту</h1>
+    <form method="post" asp-action="Create">
+        <partial name="_Fields" model="Model" />
+        <div class="actions">
+            <button class="btn " type="submit">Зберегти</button>
+            <a asp-action="Index">Скасувати</a>
+        </div>
+    </form>
+</section>

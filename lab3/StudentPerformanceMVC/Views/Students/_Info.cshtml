@@ -1,0 +1,10 @@
+@model Student
+<dl>
+    <dt>Прізвище</dt><dd>@Model.LastName</dd>
+    <dt>Ім’я</dt><dd>@Model.FirstName</dd>
+    <dt>По батькові</dt><dd>@Model.MiddleName</dd>
+    <dt>Домашня адреса</dt><dd>@Model.Address</dd>
+    <dt>Телефон</dt><dd>@Model.Phone</dd>
+    <dt>Дата народження</dt><dd>@Model.BirthDate.ToString("dd.MM.yyyy")</dd>
+    <dt>Стипендія, грн</dt><dd>@Model.ScholarshipAmount.ToString("N2") грн</dd>
+</dl>

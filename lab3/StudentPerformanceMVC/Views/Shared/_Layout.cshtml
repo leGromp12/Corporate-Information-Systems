@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] · Успішність студентів</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+<header>
+    <nav class="wrap" aria-label="Головне меню">
+        <a class="brand" asp-controller="Home" asp-action="Index">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <path d="M2 4Q7 3 12 6Q17 3 22 4V19Q17 18 12 21Q7 18 2 19Z M12 6V21"/>
+            </svg> Журнал
+        </a>
+        @{
+            var links = new Dictionary<string,string> {
+                {"Home","Успішність"}, {"Students","Студенти"}, {"Teachers","Викладачі"},
+                {"Subjects","Предмети"}, {"ExamResults","Іспити"}
+            };
+        }
+        @foreach (var link in links)
+        {
+            var active = ViewContext.RouteData.Values["controller"]?.ToString() == link.Key;
+            <a asp-controller="@link.Key" asp-action="Index" class="@(active ? "active" : "")">@link.Value</a>
+        }
+    </nav>
+</header>
+<main class="wrap">
+    @if (TempData["Success"] is string ok) { <p role="status" class="notice">@ok</p> }
+    @if (TempData["Error"] is string err) { <p role="alert" class="notice warning">@err</p> }
+    @RenderBody()
+</main>
+</body>
+</html>

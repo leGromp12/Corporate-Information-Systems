@@ -1,0 +1,8 @@
+@model Student
+@{ ViewData["Title"] = "Студенти · Деталі запису"; }
+<section class="sheet">
+    <a class="back" asp-action="Index">← Студенти</a>
+    <h1>Студенти · Деталі запису</h1>
+    <partial name="_Info" model="Model" />
+    <a class="btn" asp-action="Edit" asp-route-id="@Model.StudentID">Редагувати</a>
+</section>

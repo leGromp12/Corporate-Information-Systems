@@ -1,0 +1,24 @@
+@model ExamResult
+<div asp-validation-summary="ModelOnly" class="invalid"></div>
+<div class="grid">
+    <div>
+        <label asp-for="StudentID"></label>
+        <select asp-for="StudentID" asp-items="ViewBag.Students" required><option value="">Виберіть зі списку</option></select>
+        <span asp-validation-for="StudentID" class="invalid"></span>
+    </div>
+    <div>
+        <label asp-for="SubjectID"></label>
+        <select asp-for="SubjectID" asp-items="ViewBag.Subjects" required><option value="">Виберіть зі списку</option></select>
+        <span asp-validation-for="SubjectID" class="invalid"></span>
+    </div>
+    <div>
+        <label asp-for="ExamDate"></label>
+        <input asp-for="ExamDate" type="date" asp-format="{0:yyyy-MM-dd}" required />
+        <span asp-validation-for="ExamDate" class="invalid"></span>
+    </div>
+    <div>
+        <label asp-for="Grade"></label>
+        <input asp-for="Grade" type="number" min="0" max="100" required />
+        <span asp-validation-for="Grade" class="invalid"></span>
+    </div>
+</div>

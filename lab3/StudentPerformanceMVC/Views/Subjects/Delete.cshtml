@@ -1,0 +1,14 @@
+@model Subject
+@{ ViewData["Title"] = "Видалити предмет"; }
+<section class="sheet">
+    <a class="back" asp-action="Index">← Предмети</a>
+    <h1>Видалити предмет</h1>
+    <partial name="_Info" model="Model" />
+    <form method="post" asp-action="Delete" asp-route-id="@Model.SubjectID">
+        <p>Підтвердьте видалення цього запису. Відновити його через сайт неможливо.</p>
+        <div class="actions">
+            <button class="btn danger" type="submit">Видалити</button>
+            <a asp-action="Index">Скасувати</a>
+        </div>
+    </form>
+</section>

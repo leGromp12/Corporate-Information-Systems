@@ -1,0 +1,7 @@
+@model ExamResult
+<dl>
+    <dt>Студент</dt><dd>@Model.Student.FullName</dd>
+    <dt>Предмет</dt><dd>@Model.Subject.SubjectName</dd>
+    <dt>Дата складання</dt><dd>@Model.ExamDate.ToString("dd.MM.yyyy")</dd>
+    <dt>Оцінка</dt><dd>@Model.Grade</dd>
+</dl>

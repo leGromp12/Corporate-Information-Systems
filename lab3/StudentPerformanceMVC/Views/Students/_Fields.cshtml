@@ -1,0 +1,39 @@
+@model Student
+<div asp-validation-summary="ModelOnly" class="invalid"></div>
+<div class="grid">
+    <div>
+        <label asp-for="LastName"></label>
+        <input asp-for="LastName" required maxlength="50" />
+        <span asp-validation-for="LastName" class="invalid"></span>
+    </div>
+    <div>
+        <label asp-for="FirstName"></label>
+        <input asp-for="FirstName" required maxlength="50" />
+        <span asp-validation-for="FirstName" class="invalid"></span>
+    </div>
+    <div>
+        <label asp-for="MiddleName"></label>
+        <input asp-for="MiddleName" maxlength="50" />
+        <span asp-validation-for="MiddleName" class="invalid"></span>
+    </div>
+    <div>
+        <label asp-for="Address"></label>
+        <input asp-for="Address" required maxlength="200" />
+        <span asp-validation-for="Address" class="invalid"></span>
+    </div>
+    <div>
+        <label asp-for="Phone"></label>
+        <input asp-for="Phone" required maxlength="20" />
+        <span asp-validation-for="Phone" class="invalid"></span>
+    </div>
+    <div>
+        <label asp-for="BirthDate"></label>
+        <input asp-for="BirthDate" type="date" asp-format="{0:yyyy-MM-dd}" required />
+        <span asp-validation-for="BirthDate" class="invalid"></span>
+    </div>
+    <div>
+        <label asp-for="ScholarshipAmount"></label>
+        <input asp-for="ScholarshipAmount" type="number" min="0" max="99999999.99" step="0.01" required />
+        <span asp-validation-for="ScholarshipAmount" class="invalid"></span>
+    </div>
+</div>

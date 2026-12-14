@@ -1,0 +1,13 @@
+@model Subject
+@{ ViewData["Title"] = "Додати предмет"; }
+<section class="sheet">
+    <a class="back" asp-action="Index">← Предмети</a>
+    <h1>Додати предмет</h1>
+    <form method="post" asp-action="Create">
+        <partial name="_Fields" model="Model" />
+        <div class="actions">
+            <button class="btn " type="submit">Зберегти</button>
+            <a asp-action="Index">Скасувати</a>
+        </div>
+    </form>
+</section>

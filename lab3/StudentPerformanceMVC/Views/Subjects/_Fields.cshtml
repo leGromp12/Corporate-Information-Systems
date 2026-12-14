@@ -1,0 +1,14 @@
+@model Subject
+<div asp-validation-summary="ModelOnly" class="invalid"></div>
+<div class="grid">
+    <div>
+        <label asp-for="SubjectName"></label>
+        <input asp-for="SubjectName" required maxlength="100" />
+        <span asp-validation-for="SubjectName" class="invalid"></span>
+    </div>
+    <div>
+        <label asp-for="TeacherID"></label>
+        <select asp-for="TeacherID" asp-items="ViewBag.Teachers" required><option value="">Виберіть зі списку</option></select>
+        <span asp-validation-for="TeacherID" class="invalid"></span>
+    </div>
+</div>

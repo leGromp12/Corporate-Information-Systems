@@ -1,0 +1,25 @@
+@model List<Teacher>
+@{ ViewData["Title"] = "Викладачі"; }
+<div class="heading">
+    <h1>Викладачі</h1>
+    <a asp-action="Create" class="btn">+ Додати викладача</a>
+</div>
+<div class="scroll">
+<table>
+    <thead><tr><th>ПІБ</th><th>Дії</th></tr></thead>
+    <tbody>
+    @foreach (var row in Model)
+    {
+        <tr>
+            <td><strong>@row.FullName</strong></td>
+            <td class="links">
+                <a asp-action="Details" asp-route-id="@row.TeacherID">Деталі</a>
+                <a asp-action="Edit" asp-route-id="@row.TeacherID">Редагувати</a>
+                <a class="red" asp-action="Delete" asp-route-id="@row.TeacherID">Видалити</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+<p class="count">Кількість записів: @Model.Count</p>
+</div>
