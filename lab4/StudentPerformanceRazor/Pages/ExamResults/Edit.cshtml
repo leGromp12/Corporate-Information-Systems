@@ -1,0 +1,42 @@
+@page "{id:int}"
+@model StudentPerformanceRazor.Pages.ExamResults.EditModel
+@{
+    ViewData["Title"] = "Редагувати результат іспиту";
+}
+<section class="card">
+    <a asp-page="./Index" class="back">← Іспити</a>
+    <h1>Редагувати результат іспиту</h1>
+    <form method="post">
+        <div asp-validation-summary="ModelOnly" class="invalid" role="alert"></div>
+        <div class="grid">
+            <div>
+                <label asp-for="Input.StudentID"></label>
+                <select asp-for="Input.StudentID" asp-items="Model.Students" required>
+                    <option value="">Виберіть зі списку</option>
+                </select>
+                <span class="invalid" asp-validation-for="Input.StudentID"></span>
+            </div>
+            <div>
+                <label asp-for="Input.SubjectID"></label>
+                <select asp-for="Input.SubjectID" asp-items="Model.Subjects" required>
+                    <option value="">Виберіть зі списку</option>
+                </select>
+                <span class="invalid" asp-validation-for="Input.SubjectID"></span>
+            </div>
+            <div>
+                <label asp-for="Input.ExamDate"></label>
+                <input asp-for="Input.ExamDate" type="date" asp-format="{0:yyyy-MM-dd}" required />
+                <span class="invalid" asp-validation-for="Input.ExamDate"></span>
+            </div>
+            <div>
+                <label asp-for="Input.Grade"></label>
+                <input asp-for="Input.Grade" type="number" min="0" max="100" step="1" required />
+                <span class="invalid" asp-validation-for="Input.Grade"></span>
+            </div>
+        </div>
+        <div class="actions">
+            <button type="submit" class="btn">Зберегти</button>
+            <a asp-page="./Index">Скасувати</a>
+        </div>
+    </form>
+</section>

@@ -1,0 +1,37 @@
+@page
+@model StudentPerformanceRazor.Pages.Teachers.IndexModel
+@{
+    ViewData["Title"] = "Викладачі";
+}
+<div class="heading">
+    <div>
+        <h1>Викладачі</h1>
+        <div class="meta">
+            <span>Кількість записів <strong>@Model.Rows.Count</strong></span>
+            <a href="/api/teachers" target="_blank" rel="noopener" title="Відкрити відповідь Web API у новій вкладці">JSON ↗</a>
+        </div>
+    </div>
+    <a asp-page="./Create" class="btn"><span aria-hidden="true">+</span> Додати викладача</a>
+</div>
+<div class="scroll" tabindex="0" aria-label="Викладачі">
+<table>
+    <thead><tr><th>ПІБ</th><th>Дії</th></tr></thead>
+    <tbody>
+    @foreach (var row in Model.Rows)
+    {
+        <tr>
+            <td><a asp-page="./Details" asp-route-id="@row.Id"><strong>@row.FullName</strong></a></td>
+            <td class="links">
+                <a asp-page="./Details" asp-route-id="@row.Id">Деталі</a>
+                <a asp-page="./Edit" asp-route-id="@row.Id">Редагувати</a>
+                <a class="red" asp-page="./Delete" asp-route-id="@row.Id">Видалити</a>
+            </td>
+        </tr>
+    }
+        @if (Model.Rows.Count == 0)
+        {
+            <tr><td colspan="2" class="empty">Записів поки немає.</td></tr>
+        }
+    </tbody>
+</table>
+</div>

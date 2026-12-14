@@ -1,0 +1,27 @@
+@base = http://localhost:5184/api
+
+### Усі результати з даними про студентів і викладачів
+GET {{base}}/performance
+
+### Студенти
+GET {{base}}/students
+
+### Викладачі
+GET {{base}}/teachers
+
+### Предмети
+GET {{base}}/subjects
+
+### Іспити
+GET {{base}}/examresults
+
+### Перевірка валідації. Очікується 400. Дані не додаються.
+POST {{base}}/examresults
+Content-Type: application/json
+
+{
+  "studentID": 0,
+  "subjectID": 0,
+  "examDate": "2026-06-10",
+  "grade": 101
+}

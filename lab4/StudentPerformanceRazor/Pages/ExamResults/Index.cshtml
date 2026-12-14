@@ -1,0 +1,40 @@
+@page
+@model StudentPerformanceRazor.Pages.ExamResults.IndexModel
+@{
+    ViewData["Title"] = "Іспити";
+}
+<div class="heading">
+    <div>
+        <h1>Іспити</h1>
+        <div class="meta">
+            <span>Кількість записів <strong>@Model.Rows.Count</strong></span>
+            <a href="/api/examresults" target="_blank" rel="noopener" title="Відкрити відповідь Web API у новій вкладці">JSON ↗</a>
+        </div>
+    </div>
+    <a asp-page="./Create" class="btn"><span aria-hidden="true">+</span> Додати результат іспиту</a>
+</div>
+<div class="scroll" tabindex="0" aria-label="Іспити">
+<table>
+    <thead><tr><th>Студент</th><th>Предмет</th><th>Дата складання</th><th>Оцінка</th><th>Дії</th></tr></thead>
+    <tbody>
+    @foreach (var row in Model.Rows)
+    {
+        <tr>
+            <td><a asp-page="./Details" asp-route-id="@row.Id">@row.StudentName</a></td>
+            <td>@row.SubjectName</td>
+            <td>@(row.ExamDate?.ToString("dd.MM.yyyy"))</td>
+            <td><span class="grade">@row.Grade</span></td>
+            <td class="links">
+                <a asp-page="./Details" asp-route-id="@row.Id">Деталі</a>
+                <a asp-page="./Edit" asp-route-id="@row.Id">Редагувати</a>
+                <a class="red" asp-page="./Delete" asp-route-id="@row.Id">Видалити</a>
+            </td>
+        </tr>
+    }
+        @if (Model.Rows.Count == 0)
+        {
+            <tr><td colspan="5" class="empty">Записів поки немає.</td></tr>
+        }
+    </tbody>
+</table>
+</div>

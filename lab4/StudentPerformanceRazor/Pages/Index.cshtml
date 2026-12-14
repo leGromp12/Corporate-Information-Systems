@@ -1,0 +1,45 @@
+@page
+@model StudentPerformanceRazor.Pages.IndexModel
+@{
+    ViewData["Title"] = "Успішність студентів";
+}
+<div class="heading">
+    <div>
+        <h1>Успішність студентів</h1>
+        <div class="meta">
+            <span>Кількість записів <strong>@Model.Rows.Count</strong></span>
+            <a href="/api/performance" target="_blank" rel="noopener" title="Відкрити відповідь Web API у новій вкладці">JSON ↗</a>
+        </div>
+    </div>
+    <a asp-page="/ExamResults/Create" class="btn"><span aria-hidden="true">+</span> Додати результат іспиту</a>
+</div>
+<div class="scroll" tabindex="0" aria-label="Таблиця успішності">
+<table>
+    <thead>
+        <tr>
+            <th>Студент / дата народження</th><th>Телефон / адреса</th><th>Стипендія</th>
+            <th>Предмет / викладач</th><th>Дата іспиту</th><th>Оцінка</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var row in Model.Rows)
+    {
+        <tr>
+            <td>
+                <a asp-page="/Students/Details" asp-route-id="@row.StudentId">@row.StudentName</a>
+                <small>@row.BirthDate.ToString("dd.MM.yyyy")</small>
+            </td>
+            <td>@row.Phone<small>@row.Address</small></td>
+            <td class="num">@row.ScholarshipAmount.ToString("N2", CultureInfo.GetCultureInfo("uk-UA")) грн</td>
+            <td><strong>@row.SubjectName</strong><small>@row.TeacherName</small></td>
+            <td>@row.ExamDate.ToString("dd.MM.yyyy")</td>
+            <td><a class="grade" asp-page="/ExamResults/Details" asp-route-id="@row.ExamId" title="Відкрити результат">@row.Grade</a></td>
+        </tr>
+    }
+        @if (Model.Rows.Count == 0)
+        {
+            <tr><td colspan="6" class="empty">Ще немає результатів. Додайте перший іспит.</td></tr>
+        }
+    </tbody>
+</table>
+</div>

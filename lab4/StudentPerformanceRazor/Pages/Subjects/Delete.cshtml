@@ -1,0 +1,21 @@
+@page "{id:int}"
+@model StudentPerformanceRazor.Pages.Subjects.DeleteModel
+@{
+    ViewData["Title"] = "Видалити предмет?";
+}
+<section class="card">
+    <a asp-page="./Index" class="back">← Предмети</a>
+    <h1>Видалити предмет?</h1>
+    <dl>
+        <dt>Назва предмета</dt><dd>@Model.Item.SubjectName</dd>
+        <dt>Викладач</dt><dd>@Model.Item.TeacherName</dd>
+    </dl>
+    <form method="post">
+        <div asp-validation-summary="ModelOnly" role="alert" class="invalid"></div>
+        <p>Після видалення відновити запис через журнал буде неможливо.</p>
+        <div class="actions">
+            <button type="submit" class="btn danger">Видалити</button>
+            <a asp-page="./Index">Скасувати</a>
+        </div>
+    </form>
+</section>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] · Журнал</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+<header>
+    <nav class="wrap" aria-label="Основні розділи">
+        <a class="brand" asp-page="/Index">
+            <svg aria-hidden="true" width="33" height="33" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                <path d="M3 6Q10 5 16 9Q22 5 29 6V24Q22 23 16 27Q10 23 3 24Z M16 9V27"/>
+                <path d="M8 12L12 13 M8 16L12 17 M20 13L24 12 M20 17L24 16" stroke-linecap="round"/>
+            </svg>Журнал
+        </a>
+        @{
+            var current = ViewContext.RouteData.Values["page"]?.ToString() ?? "";
+            var menu = new Dictionary<string,string> {
+                {"/Index","Успішність"}, {"/Students/Index","Студенти"},
+                {"/Teachers/Index","Викладачі"}, {"/Subjects/Index","Предмети"},
+                {"/ExamResults/Index","Іспити"}
+            };
+        }
+        <div class="menu">
+        @foreach (var link in menu)
+        {
+            bool active = link.Key == "/Index" ? current == "/Index" :
+                current.StartsWith(link.Key[..^5], StringComparison.OrdinalIgnoreCase);
+            <a asp-page="@link.Key" aria-current="@(active ? "page" : null)">@link.Value</a>
+        }
+        </div>
+    </nav>
+</header>
+<main class="wrap">
+    @if (TempData["Success"] is string message)
+    {
+        <p role="status" class="notice">@message</p>
+    }
+    @RenderBody()
+</main>
+</body>
+</html>

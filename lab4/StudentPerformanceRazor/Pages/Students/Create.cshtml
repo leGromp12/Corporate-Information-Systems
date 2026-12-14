@@ -1,0 +1,53 @@
+@page
+@model StudentPerformanceRazor.Pages.Students.CreateModel
+@{
+    ViewData["Title"] = "Додати студента";
+}
+<section class="card">
+    <a asp-page="./Index" class="back">← Студенти</a>
+    <h1>Додати студента</h1>
+    <form method="post">
+        <div asp-validation-summary="ModelOnly" class="invalid" role="alert"></div>
+        <div class="grid">
+            <div>
+                <label asp-for="Input.LastName"></label>
+                <input asp-for="Input.LastName" maxlength="50" required />
+                <span class="invalid" asp-validation-for="Input.LastName"></span>
+            </div>
+            <div>
+                <label asp-for="Input.FirstName"></label>
+                <input asp-for="Input.FirstName" maxlength="50" required />
+                <span class="invalid" asp-validation-for="Input.FirstName"></span>
+            </div>
+            <div>
+                <label asp-for="Input.MiddleName"></label> <span class="muted">(необов’язково)</span>
+                <input asp-for="Input.MiddleName" maxlength="50" />
+                <span class="invalid" asp-validation-for="Input.MiddleName"></span>
+            </div>
+            <div>
+                <label asp-for="Input.Address"></label>
+                <input asp-for="Input.Address" maxlength="200" required />
+                <span class="invalid" asp-validation-for="Input.Address"></span>
+            </div>
+            <div>
+                <label asp-for="Input.Phone"></label>
+                <input asp-for="Input.Phone" maxlength="20" type="tel" required />
+                <span class="invalid" asp-validation-for="Input.Phone"></span>
+            </div>
+            <div>
+                <label asp-for="Input.BirthDate"></label>
+                <input asp-for="Input.BirthDate" type="date" asp-format="{0:yyyy-MM-dd}" max="@(DateTime.Today.ToString("yyyy-MM-dd"))" required />
+                <span class="invalid" asp-validation-for="Input.BirthDate"></span>
+            </div>
+            <div>
+                <label asp-for="Input.ScholarshipAmount"></label>
+                <input asp-for="Input.ScholarshipAmount" type="number" min="0" max="99999999.99" step="0.01" required />
+                <span class="invalid" asp-validation-for="Input.ScholarshipAmount"></span>
+            </div>
+        </div>
+        <div class="actions">
+            <button type="submit" class="btn">Зберегти</button>
+            <a asp-page="./Index">Скасувати</a>
+        </div>
+    </form>
+</section>

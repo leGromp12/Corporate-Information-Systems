@@ -1,0 +1,19 @@
+@page "{id:int}"
+@model StudentPerformanceRazor.Pages.ExamResults.DetailsModel
+@{
+    ViewData["Title"] = "Результат іспиту";
+}
+<section class="card">
+    <a asp-page="./Index" class="back">← Іспити</a>
+    <h1>Результат іспиту</h1>
+    <dl>
+        <dt>Студент</dt><dd>@Model.Item.StudentName</dd>
+        <dt>Предмет</dt><dd>@Model.Item.SubjectName</dd>
+        <dt>Дата складання</dt><dd>@(Model.Item.ExamDate?.ToString("dd.MM.yyyy"))</dd>
+        <dt>Оцінка</dt><dd><span class="grade">@Model.Item.Grade</span></dd>
+    </dl>
+    <div class="actions">
+        <a class="btn" asp-page="./Edit" asp-route-id="@Model.Item.Id">Редагувати</a>
+        <a class="red" asp-page="./Delete" asp-route-id="@Model.Item.Id">Видалити</a>
+    </div>
+</section>

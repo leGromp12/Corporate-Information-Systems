@@ -1,0 +1,30 @@
+@page "{id:int}"
+@model StudentPerformanceRazor.Pages.Subjects.EditModel
+@{
+    ViewData["Title"] = "Редагувати предмет";
+}
+<section class="card">
+    <a asp-page="./Index" class="back">← Предмети</a>
+    <h1>Редагувати предмет</h1>
+    <form method="post">
+        <div asp-validation-summary="ModelOnly" class="invalid" role="alert"></div>
+        <div class="grid">
+            <div>
+                <label asp-for="Input.SubjectName"></label>
+                <input asp-for="Input.SubjectName" maxlength="100" required />
+                <span class="invalid" asp-validation-for="Input.SubjectName"></span>
+            </div>
+            <div>
+                <label asp-for="Input.TeacherID"></label>
+                <select asp-for="Input.TeacherID" asp-items="Model.Teachers" required>
+                    <option value="">Виберіть зі списку</option>
+                </select>
+                <span class="invalid" asp-validation-for="Input.TeacherID"></span>
+            </div>
+        </div>
+        <div class="actions">
+            <button type="submit" class="btn">Зберегти</button>
+            <a asp-page="./Index">Скасувати</a>
+        </div>
+    </form>
+</section>

@@ -1,0 +1,22 @@
+@page "{id:int}"
+@model StudentPerformanceRazor.Pages.Students.DetailsModel
+@{
+    ViewData["Title"] = "Дані студента";
+}
+<section class="card">
+    <a asp-page="./Index" class="back">← Студенти</a>
+    <h1>Дані студента</h1>
+    <dl>
+        <dt>Прізвище</dt><dd>@Model.Item.LastName</dd>
+        <dt>Ім’я</dt><dd>@Model.Item.FirstName</dd>
+        <dt>По батькові</dt><dd>@(Model.Item.MiddleName ?? "—")</dd>
+        <dt>Домашня адреса</dt><dd>@Model.Item.Address</dd>
+        <dt>Телефон</dt><dd>@Model.Item.Phone</dd>
+        <dt>Дата народження</dt><dd>@(Model.Item.BirthDate?.ToString("dd.MM.yyyy"))</dd>
+        <dt>Стипендія</dt><dd>@(Model.Item.ScholarshipAmount?.ToString("N2", CultureInfo.GetCultureInfo("uk-UA"))) грн</dd>
+    </dl>
+    <div class="actions">
+        <a class="btn" asp-page="./Edit" asp-route-id="@Model.Item.Id">Редагувати</a>
+        <a class="red" asp-page="./Delete" asp-route-id="@Model.Item.Id">Видалити</a>
+    </div>
+</section>
