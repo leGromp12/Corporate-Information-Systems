@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Успішність студентів · Журнал</title>
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="icon" href="book.svg" type="image/svg+xml">
+  <script src="lib/signalr/signalr.min.js" defer></script>
+  <script type="module" src="js/journal.js"></script>
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="Розділи журналу">
+    <a class="brand" href="#overview"><img src="book.svg" alt="" width="34" height="34">Журнал</a>
+    <div class="menu">
+      <a href="#overview">Успішність</a>
+      <a href="#students">Студенти</a>
+      <a href="#teachers">Викладачі</a>
+      <a href="#subjects">Предмети</a>
+      <a href="#examResults">Іспити</a>
+    </div>
+    <div id="connection" role="status"><i></i><span>SignalR · Підключення…</span></div>
+  </nav>
+</header>
+<main class="wrap">
+  <noscript>Для роботи журналу потрібно увімкнути JavaScript.</noscript>
+  <div id="demo" class="demo" hidden>Демонстраційний режим · SQLite у пам’яті. Дані зникнуть після зупинки сервера.</div>
+  <div class="heading">
+    <div>
+      <h1 id="title">Успішність студентів</h1>
+      <div class="meta">
+        <span>Кількість записів <strong id="count">—</strong></span>
+        <button class="link refresh" id="refresh" type="button" disabled>
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M17 4v5h-5 M17 9a7.2 7.2 0 1 0 -1.2 5.3"/></svg>
+          Оновити
+        </button>
+      </div>
+    </div>
+    <div class="tools">
+      <label class="search">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input id="search" type="search" placeholder="Пошук у журналі" aria-label="Пошук у журналі" autocomplete="off" disabled>
+      </label>
+      <button type="button" class="btn" id="add" disabled><span aria-hidden="true">+</span><b>Додати результат іспиту</b></button>
+    </div>
+  </div>
+  <div id="notice" class="notice" role="status" hidden><span></span><button type="button" aria-label="Закрити повідомлення">×</button></div>
+  <div id="problem" role="alert" class="notice warning" hidden></div>
+  <div class="scroll" tabindex="0" aria-label="Таблиця журналу">
+    <table id="table"><thead></thead><tbody><tr><td class="empty">Підключаємося до журналу…</td></tr></tbody></table>
+  </div>
+  <p id="updated" class="muted"></p>
+</main>
+<dialog id="editor" aria-labelledby="formTitle">
+  <form id="record" novalidate>
+    <div class="dialog-head">
+      <h2 id="formTitle"></h2>
+      <button id="close" type="button" aria-label="Закрити форму">×</button>
+    </div>
+    <p id="conflict" role="alert" class="notice warning" hidden></p>
+    <fieldset id="fields" class="grid"></fieldset>
+    <p id="formError" class="notice warning" role="alert" hidden></p>
+    <div class="actions">
+      <button id="submit" type="submit" class="btn">Зберегти</button>
+      <button id="cancel" type="button" class="link">Скасувати</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>
