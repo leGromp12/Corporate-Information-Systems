@@ -1,0 +1,146 @@
+@page "/students"
+@inherits JournalSection<Student, StudentForm>
+<PageTitle>Студенти · Журнал</PageTitle>
+
+@if (Success != null)
+{
+    <p class="notice" role="status">@Success</p>
+}
+@if (Error != null)
+{
+    <p class="notice warning" role="alert">@Error</p>
+}
+@if (Mode == PanelView.List)
+{
+    if (!Ready)
+    {
+        if (Busy)
+        {
+            <p role="status">Завантаження даних…</p>
+        }
+        else
+        {
+            <button class="btn" @onclick="RefreshAsync">Повторити</button>
+        }
+    }
+    else
+    {
+        <SectionHeader Title="Студенти" Count="@Rows.Count" Busy="@Busy"
+                       ButtonText="Додати студента" Create="AddRow" Refresh="RefreshAsync" />
+        <div class="scroll" tabindex="0" aria-label="Студенти">
+            <table>
+                <thead><tr><th>ПІБ</th><th>Домашня адреса</th><th>Телефон</th><th>Дата народження</th><th>Стипендія</th><th>Дії</th></tr></thead>
+                <tbody>
+                @foreach (var row in Rows)
+                {
+                    <tr @key="row.StudentID">
+                        <td><strong>@row.FullName</strong></td>
+                        <td>@row.Address</td>
+                        <td>@row.Phone</td>
+                        <td>@row.BirthDate.ToString("dd.MM.yyyy")</td>
+                        <td class="num">@row.ScholarshipAmount.ToString("N2") грн</td>
+                        <td class="links">
+                            <RowActions Details="@(() => Show(PanelView.Details, row))"
+                                        Edit="@(() => Show(PanelView.Edit, row))"
+                                        Delete="@(() => Show(PanelView.Delete, row))" />
+                        </td>
+                    </tr>
+                }
+                @if (Rows.Count == 0)
+                {
+                    <tr><td class="empty" colspan="6">Список порожній. Додайте перший запис.</td></tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+}
+else if (Mode == PanelView.Edit)
+{
+    <section class="card">
+        <button class="link back" type="button" @onclick="Cancel" disabled="@Busy">← Студенти</button>
+        <h1>@(Selected == null ? "Додати студента" : "Редагувати студента")</h1>
+        <EditForm Model="@Input" OnValidSubmit="SaveAsync" FormName="StudentEdit" @key="Input" novalidate="novalidate">
+            <DataAnnotationsValidator />
+            <fieldset disabled="@Busy" class="grid">
+                <div>
+                    <label for="LastName">Прізвище</label>
+                    <InputText id="LastName" @bind-Value="Input.LastName" maxlength="50" />
+                    <ValidationMessage For="@(() => Input.LastName)" />
+                </div>
+                <div>
+                    <label for="FirstName">Ім’я</label>
+                    <InputText id="FirstName" @bind-Value="Input.FirstName" maxlength="50" />
+                    <ValidationMessage For="@(() => Input.FirstName)" />
+                </div>
+                <div>
+                    <label for="MiddleName">По батькові (необов’язково)</label>
+                    <InputText id="MiddleName" @bind-Value="Input.MiddleName" maxlength="50" />
+                    <ValidationMessage For="@(() => Input.MiddleName)" />
+                </div>
+                <div>
+                    <label for="Address">Домашня адреса</label>
+                    <InputText id="Address" @bind-Value="Input.Address" maxlength="200" />
+                    <ValidationMessage For="@(() => Input.Address)" />
+                </div>
+                <div>
+                    <label for="Phone">Телефон</label>
+                    <InputText id="Phone" @bind-Value="Input.Phone" maxlength="20" type="tel" />
+                    <ValidationMessage For="@(() => Input.Phone)" />
+                </div>
+                <div>
+                    <label for="BirthDate">Дата народження</label>
+                    <InputDate id="BirthDate" TValue="DateOnly?" @bind-Value="Input.BirthDate" ParsingErrorMessage="Введіть коректну дату." />
+                    <ValidationMessage For="@(() => Input.BirthDate)" />
+                </div>
+                <div>
+                    <label for="ScholarshipAmount">Стипендія, грн</label>
+                    <InputNumber id="ScholarshipAmount" TValue="decimal?" @bind-Value="Input.ScholarshipAmount" step="0.01" min="0" max="99999999.99" ParsingErrorMessage="Введіть коректне число." />
+                    <ValidationMessage For="@(() => Input.ScholarshipAmount)" />
+                </div>
+            </fieldset>
+            <div class="actions">
+                <button type="submit" class="btn" disabled="@Busy">@(Busy ? "Збереження…" : "Зберегти")</button>
+                <button type="button" class="link" @onclick="Cancel" disabled="@Busy">Скасувати</button>
+            </div>
+        </EditForm>
+    </section>
+}
+else if (Selected is not null)
+{
+    <section class="card">
+        <button class="link back" type="button" @onclick="Cancel" disabled="@Busy">← Студенти</button>
+        <h1>@(Mode == PanelView.Delete ? "Видалити студента?" : "Дані студента")</h1>
+        <dl>
+            <dt>Прізвище</dt><dd>@Selected.LastName</dd>
+            <dt>Ім’я</dt><dd>@Selected.FirstName</dd>
+            <dt>По батькові</dt><dd>@(Selected.MiddleName ?? "—")</dd>
+            <dt>Домашня адреса</dt><dd>@Selected.Address</dd>
+            <dt>Телефон</dt><dd>@Selected.Phone</dd>
+            <dt>Дата народження</dt><dd>@Selected.BirthDate.ToString("dd.MM.yyyy")</dd>
+            <dt>Стипендія</dt><dd>@Selected.ScholarshipAmount.ToString("N2") грн</dd>
+        </dl>
+        @if (Mode == PanelView.Delete)
+        {
+            <p>Після видалення відновити цей запис через журнал буде неможливо.</p>
+            <div class="actions">
+                <button class="btn danger" type="button" @onclick="DeleteAsync" disabled="@Busy">Видалити</button>
+                <button class="link" type="button" @onclick="Cancel" disabled="@Busy">Скасувати</button>
+            </div>
+        }
+        else
+        {
+            <div class="actions">
+                <button class="btn" type="button" @onclick="() => Show(PanelView.Edit, Selected)">Редагувати</button>
+                <button class="link red" type="button" @onclick="() => Show(PanelView.Delete, Selected)">Видалити</button>
+            </div>
+        }
+    </section>
+}
+
+@code {
+    protected override Task<List<Student>> LoadRowsAsync() => Journal.GetStudentsAsync();
+    protected override StudentForm CopyRow(Student row) => StudentForm.From(row);
+    protected override Task<int> StoreAsync(StudentForm input) => Journal.SaveStudentAsync(input);
+    protected override Task RemoveAsync(Student row) => Journal.DeleteStudentAsync(row.StudentID);
+}

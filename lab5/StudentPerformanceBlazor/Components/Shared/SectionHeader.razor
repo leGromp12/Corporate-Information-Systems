@@ -1,0 +1,25 @@
+<div class="heading">
+    <div>
+        <h1>@Title</h1>
+        <div class="meta">
+            <span>Кількість записів <strong>@Count</strong></span>
+            <button type="button" class="link refresh" @onclick="Refresh" disabled="@Busy">
+                <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                    <path d="M17 4v5h-5 M17 9a7.2 7.2 0 1 0 -1.2 5.3" />
+                </svg> Оновити
+            </button>
+        </div>
+    </div>
+    <button type="button" class="btn" @onclick="Create" disabled="@Busy">
+        <span aria-hidden="true">+</span> @ButtonText
+    </button>
+</div>
+
+@code {
+    [Parameter] public string Title { get; set; } = "";
+    [Parameter] public string ButtonText { get; set; } = "";
+    [Parameter] public int Count { get; set; }
+    [Parameter] public bool Busy { get; set; }
+    [Parameter] public EventCallback Create { get; set; }
+    [Parameter] public EventCallback Refresh { get; set; }
+}
