@@ -1,0 +1,19 @@
+@page "/"
+@using Microsoft.AspNetCore.Components.Web
+@using JournalUI
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <base href="/" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Журнал · Перевірка інтерфейсу</title>
+    <link rel="stylesheet" href="_content/JournalUI/journal.css" />
+    <link rel="icon" href="data:," />
+    <ImportMap />
+</head>
+<body>
+    <JournalView @rendermode="new InteractiveServerRenderMode(prerender: false)" />
+    <script src="@Assets["_framework/blazor.web.js"]"></script>
+</body>
+</html>

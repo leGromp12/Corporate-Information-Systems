@@ -1,0 +1,232 @@
+@inherits JournalSection<ExamResult, ExamResultForm>
+
+@if (Success != null)
+{
+    <p class="notice" role="status">@Success</p>
+}
+@if (Error != null)
+{
+    <p class="notice warning" role="alert">@Error</p>
+}
+@if (Mode == PanelView.List)
+{
+    if (!Ready)
+    {
+        if (Busy)
+        {
+            <p role="status">Завантаження даних…</p>
+        }
+        else
+        {
+            <button class="btn" @onclick="RefreshAsync">Повторити</button>
+        }
+    }
+    else
+    {
+        <SectionHeader Title="@SectionTitle" Count="@Rows.Count"
+                       Matches="@Filtered.Count" @bind-Query="Search" Busy="@Busy"
+                       ButtonText="Додати результат іспиту" Create="AddRow" Refresh="RefreshAsync" />
+        if (Summary)
+        {
+            <div class="summary">
+                <span>Студентів у вибірці <strong>@Filtered.Select(r => r.StudentID).Distinct().Count()</strong></span>
+                <span>Середній бал <strong>@(Filtered.Count == 0 ? "—" : Filtered.Average(r => r.Grade).ToString("F1"))</strong></span>
+                <span>Від 90 балів <strong>@Filtered.Count(r => r.Grade >= 90)</strong></span>
+            </div>
+            <div class="scroll" tabindex="0" aria-label="Успішність студентів">
+                <table class="overview">
+                    <thead>
+                        <tr>
+                            <th>Студент / дата народження</th>
+                            <th>Телефон / адреса</th>
+                            <th>Стипендія</th>
+                            <th>Предмет / викладач</th>
+                            <th>Дата іспиту</th>
+                            <th>Оцінка</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var row in Filtered)
+                    {
+                        <tr @key="row.ExamResultID">
+                            <td>
+                                <button type="button" class="link name" @onclick="() => Show(PanelView.Details, row)">
+                                    @row.Student.FullName
+                                </button>
+                                <small>@row.Student.BirthDate.ToString("dd.MM.yyyy")</small>
+                            </td>
+                            <td>@row.Student.Phone<small>@row.Student.Address</small></td>
+                            <td class="num">@row.Student.ScholarshipAmount.ToString("N2") грн</td>
+                            <td><strong>@row.Subject.SubjectName</strong><small>@row.Subject.Teacher.FullName</small></td>
+                            <td>@row.ExamDate.ToString("dd.MM.yyyy")</td>
+                            <td>
+                                <button type="button" class="grade" title="Редагувати результат"
+                                        @onclick="() => Show(PanelView.Edit, row)">@row.Grade</button>
+                            </td>
+                        </tr>
+                    }
+                    @if (Filtered.Count == 0)
+                    {
+                        <tr><td colspan="6" class="empty">@(Rows.Count == 0 ? "У журналі поки немає результатів іспитів." : "Нічого не знайдено.")</td></tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="scroll" tabindex="0" aria-label="Іспити">
+                <table>
+                    <thead><tr><th>Студент</th><th>Предмет</th><th>Дата іспиту</th><th>Оцінка</th><th>Дії</th></tr></thead>
+                    <tbody>
+                    @foreach (var row in Filtered)
+                    {
+                        <tr @key="row.ExamResultID">
+                            <td><strong>@row.Student.FullName</strong></td>
+                            <td>@row.Subject.SubjectName</td>
+                            <td>@row.ExamDate.ToString("dd.MM.yyyy")</td>
+                            <td><span class="grade">@row.Grade</span></td>
+                            <td class="links">
+                                <RowActions Details="@(() => Show(PanelView.Details, row))"
+                                            Edit="@(() => Show(PanelView.Edit, row))"
+                                            Delete="@(() => Show(PanelView.Delete, row))" />
+                            </td>
+                        </tr>
+                    }
+                    @if (Filtered.Count == 0)
+                    {
+                        <tr><td class="empty" colspan="5">@(Rows.Count == 0 ? "Список порожній. Додайте перший запис." : "Нічого не знайдено.")</td></tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        }
+    }
+}
+else if (Mode == PanelView.Edit)
+{
+    <section class="card">
+        <button class="link back" type="button" @onclick="Cancel" disabled="@Busy">← @SectionTitle</button>
+        <h1>@(Selected == null ? "Додати результат іспиту" : "Редагувати результат іспиту")</h1>
+        <EditForm Model="@Input" OnValidSubmit="SaveAsync" FormName="ExamResultEdit" @key="Input" novalidate="novalidate">
+            <DataAnnotationsValidator />
+            <fieldset disabled="@Busy" class="grid">
+                <div>
+                    <label for="StudentID">Студент</label>
+                    <InputSelect id="StudentID" TValue="int?" @bind-Value="Input.StudentID">
+                        <option value="">Виберіть зі списку</option>
+                        @foreach (var item in students)
+                        {
+                            <option value="@item.StudentID">@item.FullName</option>
+                        }
+                    </InputSelect>
+                    @if (students.Count == 0)
+                    {
+                        <small>Список порожній. Спершу додайте запис у розділі «Студенти».</small>
+                    }
+                    <ValidationMessage For="@(() => Input.StudentID)" />
+                </div>
+                <div>
+                    <label for="SubjectID">Предмет</label>
+                    <InputSelect id="SubjectID" TValue="int?" @bind-Value="Input.SubjectID">
+                        <option value="">Виберіть зі списку</option>
+                        @foreach (var item in subjects)
+                        {
+                            <option value="@item.SubjectID">@item.SubjectName</option>
+                        }
+                    </InputSelect>
+                    @if (subjects.Count == 0)
+                    {
+                        <small>Список порожній. Спершу додайте запис у розділі «Предмети».</small>
+                    }
+                    @if (ChosenSubject != null)
+                    {
+                        <small class="teacher">Викладач: @ChosenSubject.Teacher.FullName</small>
+                    }
+                    <ValidationMessage For="@(() => Input.SubjectID)" />
+                </div>
+                <div>
+                    <label for="ExamDate">Дата іспиту</label>
+                    <InputDate id="ExamDate" TValue="DateOnly?" @bind-Value="Input.ExamDate" ParsingErrorMessage="Введіть коректну дату." />
+                    <ValidationMessage For="@(() => Input.ExamDate)" />
+                </div>
+                <div>
+                    <label for="Grade">Оцінка</label>
+                    <InputNumber id="Grade" TValue="int?" @bind-Value="Input.Grade" step="1" min="0" max="100" ParsingErrorMessage="Введіть коректне число." />
+                    <ValidationMessage For="@(() => Input.Grade)" />
+                </div>
+            </fieldset>
+            <div class="actions">
+                <button type="submit" class="btn" disabled="@Busy">@(Busy ? "Збереження…" : "Зберегти")</button>
+                <button type="button" class="link" @onclick="Cancel" disabled="@Busy">Скасувати</button>
+            </div>
+        </EditForm>
+    </section>
+}
+else if (Selected is not null)
+{
+    <section class="card">
+        <button class="link back" type="button" @onclick="Cancel" disabled="@Busy">← @SectionTitle</button>
+        <h1>@(Mode == PanelView.Delete ? "Видалити результат іспиту?" : "Результат іспиту")</h1>
+        <dl>
+            <dt>Студент</dt><dd>@Selected.Student.FullName</dd>
+            <dt>Предмет</dt><dd>@Selected.Subject.SubjectName</dd>
+            <dt>Викладач</dt><dd>@Selected.Subject.Teacher.FullName</dd>
+            <dt>Дата іспиту</dt><dd>@Selected.ExamDate.ToString("dd.MM.yyyy")</dd>
+            <dt>Оцінка</dt><dd><span class="grade">@Selected.Grade</span></dd>
+        </dl>
+        @if (Mode == PanelView.Delete)
+        {
+            <p>Після видалення відновити цей запис через журнал буде неможливо.</p>
+            <div class="actions">
+                <button class="btn danger" type="button" @onclick="DeleteAsync" disabled="@Busy">Видалити</button>
+                <button class="link" type="button" @onclick="Cancel" disabled="@Busy">Скасувати</button>
+            </div>
+        }
+        else
+        {
+            <div class="actions">
+                <button class="btn" type="button" @onclick="() => Show(PanelView.Edit, Selected)">Редагувати</button>
+                <button type="button" class="link" @onclick="CopyResultAsync">Скопіювати результат</button>
+                <button class="link red" type="button" @onclick="() => Show(PanelView.Delete, Selected)">Видалити</button>
+            </div>
+        }
+    </section>
+}
+
+@code {
+    protected override string SearchText(ExamResult row) =>
+        $"{row.Student.FullName} {row.Subject.SubjectName} {row.Subject.Teacher.FullName} {row.ExamDate:dd.MM.yyyy} {row.Grade}";
+
+    [Inject] private IJournalClipboard Clipboard { get; set; } = null!;
+
+    private async Task CopyResultAsync()
+    {
+        if (Selected is not { } row) return;
+        Error = Success = null;
+        try
+        {
+            await Clipboard.CopyAsync($"{row.Student.FullName} — {row.Subject.SubjectName}, " +
+                $"{row.ExamDate:dd.MM.yyyy}, {row.Grade}/100. Викладач — {row.Subject.Teacher.FullName}.");
+            Success = "Результат скопійовано в буфер обміну.";
+        }
+        catch (Exception) { Error = "Немає доступу до буфера обміну."; }
+    }
+
+    [Parameter] public bool Summary { get; set; }
+    private string SectionTitle => Summary ? "Успішність студентів" : "Іспити";
+    private List<Student> students = new();
+    private List<Subject> subjects = new();
+    private Subject? ChosenSubject => subjects.FirstOrDefault(x => x.SubjectID == Input.SubjectID);
+
+    protected override async Task LoadOptionsAsync()
+    {
+        students = await Journal.GetStudentsAsync();
+        subjects = await Journal.GetSubjectsAsync();
+    }
+
+    protected override Task<List<ExamResult>> LoadRowsAsync() => Journal.GetExamResultsAsync();
+    protected override ExamResultForm CopyRow(ExamResult row) => ExamResultForm.From(row);
+    protected override Task<int> StoreAsync(ExamResultForm input) => Journal.SaveExamResultAsync(input);
+    protected override Task RemoveAsync(ExamResult row) => Journal.DeleteExamResultAsync(row.ExamResultID, ExamResultForm.From(row).Version!);
+}

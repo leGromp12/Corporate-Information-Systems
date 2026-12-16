@@ -1,0 +1,11 @@
+<div class="row-actions">
+    <button type="button" class="link" @onclick="Details">Деталі</button>
+    <button type="button" class="link" @onclick="Edit">Редагувати</button>
+    <button type="button" class="link red" @onclick="Delete">Видалити</button>
+</div>
+
+@code {
+    [Parameter] public EventCallback Details { get; set; }
+    [Parameter] public EventCallback Edit { get; set; }
+    [Parameter] public EventCallback Delete { get; set; }
+}
